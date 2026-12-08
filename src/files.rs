@@ -643,11 +643,15 @@ mod tests {
         preserve_owner(temp.as_file(), &p, &meta_src).unwrap();
         // SAFETY: geteuid has no preconditions.
         if unsafe { libc::geteuid() } != 0 {
-            // A file owned by root (uid 0) cannot be handed to us; save must refuse.
+            // A file owned by someone else cannot be handed to us; save must refuse.
+            // `/` is root-owned on a normal host but may map to another uid in
+            // containers and user namespaces; only the "not us" part matters.
             meta_src = fs::metadata("/").unwrap();
-            assert_eq!(meta_src.uid(), 0);
-            let err = preserve_owner(temp.as_file(), &p, &meta_src).unwrap_err();
-            assert!(err.to_string().contains("change its owner"), "{err}");
+            // SAFETY: geteuid has no preconditions.
+            if meta_src.uid() != unsafe { libc::geteuid() } {
+                let err = preserve_owner(temp.as_file(), &p, &meta_src).unwrap_err();
+                assert!(err.to_string().contains("change its owner"), "{err}");
+            }
         }
         let mut doc = Document::open(&p).unwrap();
         doc.text = "y".into();
