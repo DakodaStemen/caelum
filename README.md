@@ -167,7 +167,7 @@ On Ubuntu, the runtime packages include `libxkbcommon-x11-0`, `libx11-6`,
 `libxkbcommon-x11`, `libx11`, `wayland`, `mesa` and `fontconfig`.
 
 ```sh
-git clone https://github.com/DakodaStemen/caelum-rs.git
+git clone https://github.com/DakodaStemen/caelum.git
 cd caelum-rs
 cargo run --release --locked
 ```

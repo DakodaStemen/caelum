@@ -46,7 +46,7 @@ jobs:
           pkgrel=1
           pkgdesc="A native workspace terminal built in Rust."
           arch=('x86_64')
-          url="https://github.com/DakodaStemen/caelum-rs"
+          url="https://github.com/DakodaStemen/caelum"
           license=('MIT')
           depends=('fontconfig' 'libxkbcommon' 'libx11' 'wayland')
           options=(!lto !strip)
