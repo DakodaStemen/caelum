@@ -168,7 +168,7 @@ On Ubuntu, the runtime packages include `libxkbcommon-x11-0`, `libx11-6`,
 
 ```sh
 git clone https://github.com/DakodaStemen/caelum.git
-cd caelum-rs
+cd caelum
 cargo run --release --locked
 ```
 
