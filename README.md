@@ -116,6 +116,7 @@ refused). It shows the same "Copied to clipboard" toast; turn it off with
 program colors almost the same as its background is lightened or darkened just
 enough to read (minimum contrast ratio 1.5; `[terminal] min_contrast` in
 `config.toml`, 1 turns it off).
+
 ### Shell integration (automatic)
 
 Caelum starts bash, zsh and fish with its prompt/cwd integration already loaded; no
